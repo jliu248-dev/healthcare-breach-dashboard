@@ -1,0 +1,11 @@
+model_used,input_tokens,output_tokens,ai_type,ai_cause,confidence,reason,report_id
+claude-opus-5-5,732,87,Hacking/IT Incident,Ransomware,high,"The summary explicitly states the covered entity was the victim of a ransomware attack affecting ePHI of 1,834 individuals.",5127
+claude-opus-5-5,733,100,Hacking/IT Incident,Other hacking,medium,"Summary describes a cybersecurity attack affecting PHI, indicating a hacking/IT incident, but does not specify ransomware, phishing, or another specific method.",2330
+claude-opus-5-5,743,84,Hacking/IT Incident,Ransomware,high,"The summary explicitly states the covered entity experienced a ransomware attack affecting PHI of 10,853 individuals.",2366
+claude-opus-5-5,760,79,Hacking/IT Incident,Phishing or email compromise,high,Summary states a business associate employee was the subject of an email phishing attack that compromised PHI.,3064
+claude-opus-5-5,843,121,Loss,Lost or stolen device,medium,"A hard drive with voice recordings went missing from a locked area. The summary does not say whether it was stolen or lost, so 'Loss' is the closer fit for a missing device. Theft is also plausible, which is why confidence is medium rather than high.",6777
+claude-opus-5-5,688,79,Loss,Paper records,medium,"Boxes containing PHI were reported missing, indicating loss of physical/paper records; no indication of theft or improper disposal.",6029
+claude-opus-5-5,736,84,Hacking/IT Incident,Ransomware,high,The summary explicitly states the covered entity was the subject of a ransomware attack affecting PHI of 885 individuals.,4451
+claude-opus-5-5,862,106,Unauthorized Access/Disclosure,Employee or insider snooping,high,"An employee copied ePHI and emailed it to her personal email account without authorization. This is an insider unauthorized disclosure, not hacking or a mailing mistake.",4915
+claude-opus-5-5,709,108,Hacking/IT Incident,Other hacking,medium,"The summary says the business associate experienced a hacking incident, so the breach type is clear. It gives no method (ransomware, phishing, etc.), so the root cause is general 'Other hacking'.",673
+claude-opus-5-5,760,98,Hacking/IT Incident,Other hacking,medium,"Summary describes a cyber-attack affecting PHI, clearly a hacking/IT incident, but does not specify ransomware, phishing, or another specific method.",2474

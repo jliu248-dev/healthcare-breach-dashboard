@@ -21,8 +21,8 @@ df["submission_date"] = pd.to_datetime(df["submission_date"], errors="coerce")
 #the dashboards year chart and slider uses it 
 df["report_year"] = df["submission_date"].dt.year
 
-#fills empty branch types with "unknown" and trims the extra spaces 
-df["breach_type"] = df["breach_type"].fillna("unknown").str.strip()
+#fills empty breach types with "Unknown" and trims the extra spaces 
+df["breach_type"] = df["breach_type"].fillna("Unknown").str.strip()
 #makes a true or false column: True if the type has a comma meaning the report 
 #lists more than one type. These get left out of the AI test 
 df["is_multi_type"] = df["breach_type"].str.contains(",")
