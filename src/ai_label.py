@@ -8,7 +8,7 @@ load_dotenv()                      # puts ANTHROPIC_API_KEY from .env into the e
 client = anthropic.Anthropic()     # ★ finds the key by itself
 
 MODEL = "claude-opus-5-5"          # try "claude-haiku-5-5" later to compare
-LIMIT = 10                         # Session 5: 10 rows. Session 6: change to None for all rows.
+LIMIT = None                         # Session 5: 10 rows. Session 6: change to None for all rows.
 
 TYPES = ["Hacking/IT Incident", "Unauthorized Access/Disclosure", "Theft",
          "Loss", "Improper Disposal", "Other"]

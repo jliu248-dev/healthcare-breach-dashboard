@@ -1,8 +1,10 @@
-.env
 .venv/
-__pycache__/
 data/raw/
 data/clean/
 .ipynb_checkpoints/
+<<<<<<< HEAD
+.DS_Store.env
+=======
 .DS_Store
 .vscode/
+>>>>>>> 3bcc80d732a09010d4271127d061059939f2f1a4
