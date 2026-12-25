@@ -83,3 +83,26 @@ Comparing the early years of the HHS list (2009–2011) to today shows a major s
 - A few giant breaches make up a big chunk of the "people affected" total (the 10 biggest are 38% of it), so that number says more about those few cases than about a typical breach.
 
 
+# how to launch the website 
+## How to run it
+
+**See it live:**(https://healthcare-breach-dashboard-imwkzzftg2kifvhqzrxkh5.streamlit.app/)
+
+**Run the dashboard on your own computer** (no database or API key needed):
+
+```
+git clone https://github.com/jliu248-dev/healthcare-breach-dashboard.git
+cd healthcare-breach-dashboard
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app/dashboard.py
+```
+
+**Rebuild everything from scratch** (needs MySQL and an Anthropic API key in a `.env` file):
+
+1. Download `breaches.csv` from the datahub.io copy of the HHS list into `data/raw/`.
+2. Clean it and load it into MySQL: `python src/clean_data.py`, then `python src/load_mysql.py`
+3. Run the AI test: `python src/make_sample.py`, then `python src/ai_label.py`, then `python src/evaluate.py`
+4. Export the dashboard data: `python src/export_for_dashboard.py`
+
