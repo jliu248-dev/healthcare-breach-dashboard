@@ -1,13 +1,12 @@
+.env
 .venv/
+venv/
 data/raw/
 data/clean/
 .ipynb_checkpoints/
-.env
 __pycache__/
-<<<<<<< HEAD
-.DS_Store.env
-=======
+*.pyc
 .DS_Store
 .vscode/
->>>>>>> 3bcc80d732a09010d4271127d061059939f2f1a4
-__pycache__/
+.agents/
+.claude/
