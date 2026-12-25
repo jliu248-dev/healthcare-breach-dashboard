@@ -38,3 +38,48 @@ source .venv/bin/activate
 pip install -r requirements.txt
 # put ANTHROPIC_API_KEY and your MySQL settings in a .env file (never commit it)
 ```
+
+
+
+
+# healthcare dashboard insights
+the project was used to take the 8000+ reported US healthcare breaches , say demographic of who gets hit, how they get hit and how badly they get hit, with a test of whether AI can read the breach summary and name what happened. 
+
+![Dashboard](docs/dashboard.png)
+
+# key findings for 2026 
+1. Hacking caused 6% of breach reports in 2011 and 85% in 2026. People affected rose from 19 million to 110 million over the same years.
+2. in 2026 3262 reports involved a network service compared to 1399 only involved email 
+3. 1260 business associates were involved out of 8186 total breaches so 15% of breaches involved business associates 
+4. the 10 biggest breaches affect 38% of total people affected 
+
+# So what?
+Comparing the early years of the HHS list (2009–2011) to today shows a major shift: breaches used to come mostly from physical theft, like stolen laptops and paper records, and now they come mostly from hacking into network servers and email. Since hacked servers and email also cause most of the damage, this points to gaps in email security, data loss prevention and vendor risk tools, the systems meant to keep patient data safe.
+
+## Data
+- source: HHS office for civil rights breach list(breaches affecting 500+ people) via datahub.io built from HHS own CSV report 
+- downloaded 8189 reports 6685 so 81.6% reports with a written summary 
+- i spot checked 10 rows against the HHS site:[HHS Office for Civil Rights breach portal ](https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf?faces-redirect=true)
+
+
+## the AI Checker 
+- Method: Used Claude Opus 5.5 as the model which read hhs written summary and picked out one of HHS's 6 breach types 
+- Sample: 284 single-type reports, up to 50 per type (random_state=42). Claude has been scored on the first 48 so far.
+- Compared against a single keyword rule 
+
+ | Method        | Accuracy | Macro F1 (avg grade across types) |
+|---------------|----------|----------|
+| Claude        | 95.8%    | 0.62     |
+| Keyword rules | 75.0%    | 0.45     |
+
+- when handgrading claude only got 2 of the 49 reports wrong. I read both summaries myself and in both cases the summary was too vague to tell which label was right, so claude wasn't at fault but rather the description was so it stays at 95.8%
+- labeling 40 reports cost around $0.25 in API fees. The exact prompt with rules and models are in src/ai_label.py
+
+## limits and what to improve
+- years are only in when a breach was reported and it isn't necessarily when it happened 
+- it only analyzes breaches affecting 509+ people on that list
+- Breach types are chosen by the organization that reports, so some of them are wrong/unclear and also we need to factor in human error
+- summaries exsist for most cases, so the ai can lean towards older reports 
+- A few giant breaches make up a big chunk of the "people affected" total (the 10 biggest are 38% of it), so that number says more about those few cases than about a typical breach.
+
+
