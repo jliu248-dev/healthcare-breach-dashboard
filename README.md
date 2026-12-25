@@ -1,7 +1,5 @@
 # Healthcare Breach Dashboard
 
-**Status: in progress (winter 2026–27).** Results and the dashboard will be added when the analysis is finished.
-
 ## Goal
 
 Hospitals and clinics must report data breaches that affect 500 or more patients to the U.S. Department of Health and Human Services (HHS). This project uses that public list to answer two questions:
