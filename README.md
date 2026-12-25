@@ -1,90 +1,48 @@
 # Healthcare Breach Dashboard
 
-## Goal
+**[Open the live dashboard](https://healthcare-breach-dashboard-imwkzzftg2kifvhqzrxkh5.streamlit.app/)**
 
-Hospitals and clinics must report data breaches that affect 500 or more patients to the U.S. Department of Health and Human Services (HHS). This project uses that public list to answer two questions:
+What 8,186 reported US healthcare data breaches show about who gets hit, how, and how badly, plus a test of whether AI can read a breach summary and name what happened.
 
-1. What kinds of breaches happen most, and to which kinds of organizations?
-2. Can an AI model correctly tell what type of breach happened from the written summary alone? I test this by comparing Claude's label against the official HHS label, and against a simple keyword rule as a baseline.
+<img alt="dashboard" src="https://github.com/user-attachments/assets/a2d2a63e-9391-4691-a86d-3ff4deb7c724" />
 
-## How it works (so far)
-
-| Step | File | What it does |
-| --- | --- | --- |
-| 1 | `src/first_look.py` | Loads the raw HHS export and checks its shape and missing summaries |
-| 2 | `src/clean_data.py` | Cleans dates, types and columns into one tidy table |
-| 3 | `src/load_mysql.py` | Loads the clean table into MySQL |
-| 4 | `sql/questions.sql` | SQL queries for the main business questions |
-| 5 | `src/make_sample.py` | Picks a sample with up to 50 reports per breach type |
-| 6 | `src/ai_label.py` | Asks Claude to label each sampled report, saved to `data/ai/` |
-
-Still to do: score Claude's labels against HHS, review the misses by hand, build the dashboard, and write up findings.
-
-## Tools
-
-Python (pandas), MySQL, SQLAlchemy, the Anthropic API.
-
-## Data
-
-The HHS Office for Civil Rights breach report list (breaches of 500+ patients, U.S. only). Raw and cleaned data files are not committed; see `src/first_look.py` for the expected input path.
-
-## Run it
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-# put ANTHROPIC_API_KEY and your MySQL settings in a .env file (never commit it)
-```
-
-
-
-
-# healthcare dashboard insights
-the project was used to take the 8000+ reported US healthcare breaches , say demographic of who gets hit, how they get hit and how badly they get hit, with a test of whether AI can read the breach summary and name what happened. 
-
-![Dashboard](docs/dashboard.png)
-
-# key findings for 2026 
+## Key findings
 1. Hacking caused 6% of breach reports in 2011 and 85% in 2026. People affected rose from 19 million to 110 million over the same years.
-2. in 2026 3262 reports involved a network service compared to 1399 only involved email 
-3. 1260 business associates were involved out of 8186 total breaches so 15% of breaches involved business associates 
-4. the 10 biggest breaches affect 38% of total people affected 
+2. Of all hacking reports, 3,262 involved a network server and 1,399 involved email.
+3. A business associate (vendor) was involved in 1,260 of 8,186 reports, about 15%.
+4. The 10 biggest breaches account for 38% of all people affected.
 
-# So what?
+## So what?
 Comparing the early years of the HHS list (2009–2011) to today shows a major shift: breaches used to come mostly from physical theft, like stolen laptops and paper records, and now they come mostly from hacking into network servers and email. Since hacked servers and email also cause most of the damage, this points to gaps in email security, data loss prevention and vendor risk tools, the systems meant to keep patient data safe.
 
 ## Data
-- source: HHS office for civil rights breach list(breaches affecting 500+ people) via datahub.io built from HHS own CSV report 
-- downloaded 8189 reports 6685 so 81.6% reports with a written summary 
-- i spot checked 10 rows against the HHS site:[HHS Office for Civil Rights breach portal ](https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf?faces-redirect=true)
+- Source: HHS Office for Civil Rights breach list (breaches affecting 500+ people), via the datahub.io copy built from HHS's own CSV export.
+- 8,186 reports after cleaning; 81.6% have a written summary.
 
-
-## the AI Checker 
-- Method: Used Claude Opus 5.5 as the model which read hhs written summary and picked out one of HHS's 6 breach types 
+## The AI check
+- Method: Claude Opus 5.5 read only HHS's written summary and picked one of HHS's 6 breach types.
 - Sample: 284 single-type reports, up to 50 per type (random_state=42). Claude has been scored on the first 48 so far.
-- Compared against a single keyword rule 
+- Compared against a simple keyword rule.
 
- | Method        | Accuracy | Macro F1 (avg grade across types) |
-|---------------|----------|----------|
-| Claude        | 95.8%    | 0.62     |
-| Keyword rules | 75.0%    | 0.45     |
+| Method        | Accuracy | Macro F1 (avg grade across types) |
+|---------------|----------|-----------------------------------|
+| Claude        | 95.8%    | 0.62                              |
+| Keyword rules | 75.0%    | 0.45                              |
 
-- when handgrading claude only got 2 of the 49 reports wrong. I read both summaries myself and in both cases the summary was too vague to tell which label was right, so claude wasn't at fault but rather the description was so it stays at 95.8%
-- labeling 40 reports cost around $0.25 in API fees. The exact prompt with rules and models are in src/ai_label.py
+- Claude got 2 of the 48 reports wrong. I read both summaries myself, and in both cases the summary was too vague to tell which label was right, so accuracy stays at 95.8%.
+- Macro F1 is lower than accuracy because this first batch has no Improper Disposal or Other reports. Scoring the full sample of 284 is the next step.
+- Labeling the 48 reports cost about $0.25 in API fees. The exact prompt, rules and model are in `src/ai_label.py`.
 
-## limits and what to improve
-- years are only in when a breach was reported and it isn't necessarily when it happened 
-- it only analyzes breaches affecting 509+ people on that list
-- Breach types are chosen by the organization that reports, so some of them are wrong/unclear and also we need to factor in human error
-- summaries exsist for most cases, so the ai can lean towards older reports 
+## Limits
+- Years are when a breach was reported, not when it happened.
+- Only breaches affecting 500+ people are on the list.
+- Breach types are chosen by the organization that reports, so some are wrong or unclear.
+- Summaries exist mostly for closed cases, so the AI test leans toward older reports.
 - A few giant breaches make up a big chunk of the "people affected" total (the 10 biggest are 38% of it), so that number says more about those few cases than about a typical breach.
 
-
-# how to launch the website 
 ## How to run it
 
-**See it live:**(https://healthcare-breach-dashboard-imwkzzftg2kifvhqzrxkh5.streamlit.app/)
+**See it live:** [healthcare breach dashboard](https://healthcare-breach-dashboard-imwkzzftg2kifvhqzrxkh5.streamlit.app/)
 
 **Run the dashboard on your own computer** (no database or API key needed):
 
@@ -103,4 +61,7 @@ streamlit run app/dashboard.py
 2. Clean it and load it into MySQL: `python src/clean_data.py`, then `python src/load_mysql.py`
 3. Run the AI test: `python src/make_sample.py`, then `python src/ai_label.py`, then `python src/evaluate.py`
 4. Export the dashboard data: `python src/export_for_dashboard.py`
+
+## Tools
+Python (pandas), MySQL, SQLAlchemy, Streamlit, Plotly, scikit-learn, the Anthropic API.
 
